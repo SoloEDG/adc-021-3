@@ -24,3 +24,7 @@ def anchor_loss(left,right,indices,log_scale):
         if reverse:gb[ix]+=anchor;ga+=keys
         else:ga[ix]+=anchor;gb+=keys
     return loss,ga,gb,gs
+
+# Iteration-3 entity-level many-to-many objective (same call/return convention:
+# loss share, anchor feature grads, candidate feature grads, scale grad).
+from .entity import entity_direction as entity_loss  # noqa: E402,F401
